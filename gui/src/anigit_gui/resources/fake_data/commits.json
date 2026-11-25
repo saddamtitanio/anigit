@@ -1,0 +1,490 @@
+[
+  {
+    "id": "v18",
+    "short_id": "c8f2a1",
+    "branch": "main",
+    "parents": ["v17"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-25 09:20",
+    "days_ago": 0,
+    "note": "Redrew the hair outline",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-linework", "change": "redrawn"},
+      {"name": "Layer 12", "change": "settings changed"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#8B3A2B",
+      "hair_style": "long",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 3,
+      "outline_thick": true,
+      "diff_regions": [[120, 45, 160, 110]]
+    },
+    "alt_text": "Frame 12 — long auburn hair with thicker redrawn outline, shading on, light blue sky background."
+  },
+  {
+    "id": "v17",
+    "short_id": "b7e1c4",
+    "branch": "main",
+    "parents": ["v16"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-24 16:45",
+    "days_ago": 1,
+    "note": "Longer hair, auburn colour",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-colour", "change": "redrawn"},
+      {"name": "Hair-linework", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#9B3D26",
+      "hair_style": "long",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 3,
+      "outline_thick": false,
+      "diff_regions": [[115, 40, 175, 130]]
+    },
+    "alt_text": "Frame 12 — longer auburn hair colour, shading on, light blue sky background."
+  },
+  {
+    "id": "v16",
+    "short_id": "a6d9e2",
+    "branch": "main",
+    "parents": ["v15"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-23 19:10",
+    "days_ago": 2,
+    "note": "fix",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-colour", "change": "redrawn"},
+      {"name": "Layer 13", "change": "added"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#6B4226",
+      "hair_style": "medium",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 3,
+      "outline_thick": false,
+      "diff_regions": [[125, 50, 150, 100]]
+    },
+    "alt_text": "Frame 12 — medium brown hair, shading on, light blue sky background, extra accent on Layer 13."
+  },
+  {
+    "id": "v15",
+    "short_id": "95c8d1",
+    "branch": "main",
+    "parents": ["v14"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-22 14:30",
+    "days_ago": 3,
+    "note": "ganti warna rambut",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-colour", "change": "redrawn"},
+      {"name": "Hair-back", "change": "settings changed"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#7B4B2A",
+      "hair_style": "medium",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 2,
+      "outline_thick": false,
+      "diff_regions": [[120, 48, 158, 108]]
+    },
+    "alt_text": "Frame 12 — warm chestnut-brown hair recolour (Indonesian note: ganti warna rambut), blue sky background."
+  },
+  {
+    "id": "v14",
+    "short_id": "84b7c0",
+    "branch": "main",
+    "parents": ["v13"],
+    "author": "David Bowie",
+    "timestamp": "2026-11-21 11:05",
+    "days_ago": 4,
+    "note": "Cleaned up the walk arc",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Walk-arc", "change": "redrawn"},
+      {"name": "Body-colour", "change": "redrawn"},
+      {"name": "Legs", "change": "renamed"}
+    ],
+    "visual": {
+      "frame": 10,
+      "hair_color": "#5C3A21",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 2,
+      "outline_thick": false,
+      "diff_regions": [[130, 170, 150, 120]]
+    },
+    "alt_text": "Frame 10 — short dark brown hair, smoother leg stride along walk arc, blue sky background."
+  },
+  {
+    "id": "v13",
+    "short_id": "73a6b9",
+    "branch": "main",
+    "parents": ["v12"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-19 20:15",
+    "days_ago": 6,
+    "note": "Blocked in hair colour",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-colour", "change": "added"},
+      {"name": "Hair-back", "change": "added"}
+    ],
+    "visual": {
+      "frame": 10,
+      "hair_color": "#5C3A21",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 1,
+      "outline_thick": false,
+      "diff_regions": [[122, 46, 152, 95]]
+    },
+    "alt_text": "Frame 10 — short brown hair colour blocked in before auburn change, shading on, blue sky."
+  },
+  {
+    "id": "v12",
+    "short_id": "6295a8",
+    "branch": "main",
+    "parents": ["v11"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-18 15:40",
+    "days_ago": 7,
+    "note": "Rambut belakang",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-back", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 10,
+      "hair_color": "#4A3222",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 1,
+      "outline_thick": false,
+      "diff_regions": [[110, 55, 65, 90]]
+    },
+    "alt_text": "Frame 10 — back hair tuft adjusted, dark brown hair, blue sky background."
+  },
+  {
+    "id": "v11",
+    "short_id": "5184f7",
+    "branch": "main",
+    "parents": ["v10"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-17 18:00",
+    "days_ago": 8,
+    "note": "Added shading layer",
+    "damaged": true,
+    "damage_reason": "Two layer pixel tiles (Shading/frame0008.tile and Hair-colour/frame0008.tile) are missing from the stored history.",
+    "nearest_good_id": "v10",
+    "changed_layers": [
+      {"name": "Shading", "change": "added"},
+      {"name": "Eyes", "change": "renamed"}
+    ],
+    "visual": {
+      "frame": 8,
+      "hair_color": "#4A3222",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 1,
+      "outline_thick": false,
+      "diff_regions": [[140, 100, 110, 120]]
+    },
+    "alt_text": "Frame 8 — shading layer added under chin and paws, dark brown hair, blue sky (history data damaged)."
+  },
+  {
+    "id": "v10",
+    "short_id": "4073e6",
+    "branch": "main",
+    "parents": ["v9"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-16 13:22",
+    "days_ago": 9,
+    "note": "",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Shading", "change": "settings changed"},
+      {"name": "Eyes", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 8,
+      "hair_color": "#4A3222",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": false,
+      "walk_phase": 0,
+      "outline_thick": false,
+      "diff_regions": [[165, 95, 70, 35]]
+    },
+    "alt_text": "Frame 8 — eyes blinking, shading opacity adjusted, dark brown hair, blue sky."
+  },
+  {
+    "id": "v9",
+    "short_id": "3f62d5",
+    "branch": "main",
+    "parents": ["v8"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-15 11:05",
+    "days_ago": 10,
+    "note": "",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Shading", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 8,
+      "hair_color": "#4A3222",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 0,
+      "outline_thick": false,
+      "diff_regions": [[145, 110, 100, 95]]
+    },
+    "alt_text": "Frame 8 — soft shading pass on torso, dark brown hair, blue sky."
+  },
+  {
+    "id": "v8",
+    "short_id": "2e51c4",
+    "branch": "main",
+    "parents": ["v7"],
+    "author": "David Bowie",
+    "timestamp": "2026-11-14 17:30",
+    "days_ago": 11,
+    "note": "Changed sky background to light blue",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Background-sky", "change": "redrawn"},
+      {"name": "Background-hills", "change": "settings changed"}
+    ],
+    "visual": {
+      "frame": 6,
+      "hair_color": "#4A3222",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": false,
+      "eyes_open": true,
+      "walk_phase": 2,
+      "outline_thick": false,
+      "diff_regions": [[10, 10, 380, 180]]
+    },
+    "alt_text": "Frame 6 — background sky changed from warm sunset cream to light blue, no shading yet."
+  },
+  {
+    "id": "v7",
+    "short_id": "1d40b3",
+    "branch": "main",
+    "parents": ["v6"],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-12 10:15",
+    "days_ago": 13,
+    "note": "brown hair",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Layer 12", "change": "redrawn"},
+      {"name": "Layer 14", "change": "added"}
+    ],
+    "visual": {
+      "frame": 6,
+      "hair_color": "#5C3A21",
+      "hair_style": "short",
+      "bg_color": "#FDE6C4",
+      "shading": false,
+      "eyes_open": true,
+      "walk_phase": 2,
+      "outline_thick": false,
+      "diff_regions": [[125, 48, 150, 90]]
+    },
+    "alt_text": "Frame 6 — early brown hair test on Layer 12, warm cream sunset background, no shading."
+  },
+  {
+    "id": "v6",
+    "short_id": "0c3fb2",
+    "branch": "main",
+    "parents": ["v5"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-10 14:50",
+    "days_ago": 15,
+    "note": "",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Layer 13", "change": "added"}
+    ],
+    "visual": {
+      "frame": 4,
+      "hair_color": "#2D2D34",
+      "hair_style": "short",
+      "bg_color": "#FDE6C4",
+      "shading": false,
+      "eyes_open": true,
+      "walk_phase": 1,
+      "outline_thick": false,
+      "diff_regions": [[160, 130, 80, 80]]
+    },
+    "alt_text": "Frame 4 — charcoal hair, scarf rough sketch added on Layer 13, warm cream background."
+  },
+  {
+    "id": "v5",
+    "short_id": "fb2ea1",
+    "branch": "main",
+    "parents": ["v4"],
+    "author": "David Bowie",
+    "timestamp": "2026-11-08 09:40",
+    "days_ago": 17,
+    "note": "Blocked in the keyframes",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Body-colour", "change": "added"},
+      {"name": "Walk-arc", "change": "added"},
+      {"name": "Layer 12", "change": "added"}
+    ],
+    "visual": {
+      "frame": 4,
+      "hair_color": "#2D2D34",
+      "hair_style": "short",
+      "bg_color": "#FDE6C4",
+      "shading": false,
+      "eyes_open": true,
+      "walk_phase": 0,
+      "outline_thick": false,
+      "diff_regions": [[110, 60, 180, 210]]
+    },
+    "alt_text": "Frame 4 — main walk cycle keyframes blocked in, charcoal hair, warm cream background."
+  },
+  {
+    "id": "v4",
+    "short_id": "ea1d90",
+    "branch": "main",
+    "parents": [],
+    "author": "Bob Ross",
+    "timestamp": "2026-11-05 16:00",
+    "days_ago": 20,
+    "note": "First import",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Background-sky", "change": "added"},
+      {"name": "Background-hills", "change": "added"},
+      {"name": "Old-sketch", "change": "added"}
+    ],
+    "visual": {
+      "frame": 1,
+      "hair_color": "#2D2D34",
+      "hair_style": "short",
+      "bg_color": "#F5EFE6",
+      "shading": false,
+      "eyes_open": true,
+      "walk_phase": 0,
+      "outline_thick": false,
+      "diff_regions": [[20, 20, 360, 240]]
+    },
+    "alt_text": "Frame 1 — initial rough sketch import of Mochi Cat on plain paper background."
+  },
+  {
+    "id": "b1",
+    "short_id": "hr901a",
+    "branch": "feature/hair-rework",
+    "parents": ["v15"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-24 19:05",
+    "days_ago": 1,
+    "note": "Spiky indigo hair experiment",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Hair-colour", "change": "redrawn"},
+      {"name": "Hair-highlights", "change": "added"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#2E3B8E",
+      "hair_style": "spiky",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 3,
+      "outline_thick": false,
+      "diff_regions": [[112, 35, 180, 125]]
+    },
+    "alt_text": "Frame 12 (feature/hair-rework) — spiky indigo-blue hair with bright highlight layer."
+  },
+  {
+    "id": "b2",
+    "short_id": "bg402c",
+    "branch": "bg-cleanup",
+    "parents": ["v16"],
+    "author": "David Bowie",
+    "timestamp": "2026-11-24 11:30",
+    "days_ago": 1,
+    "note": "Soft clouds and greener hills",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Background-sky", "change": "redrawn"},
+      {"name": "Background-hills", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 12,
+      "hair_color": "#6B4226",
+      "hair_style": "medium",
+      "bg_color": "#B6E2D3",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 3,
+      "outline_thick": false,
+      "diff_regions": [[10, 10, 380, 260]]
+    },
+    "alt_text": "Frame 12 (bg-cleanup) — soft mint-blue sky with clouds and deeper green hills, character unchanged."
+  },
+  {
+    "id": "r1",
+    "short_id": "wt771d",
+    "branch": "walk-timing",
+    "parents": ["v14"],
+    "author": "Mina (Teammate A)",
+    "timestamp": "2026-11-22 10:15",
+    "days_ago": 3,
+    "note": "Bouncier paw contact timing",
+    "damaged": false,
+    "changed_layers": [
+      {"name": "Walk-arc", "change": "redrawn"},
+      {"name": "Paws", "change": "redrawn"}
+    ],
+    "visual": {
+      "frame": 11,
+      "hair_color": "#5C3A21",
+      "hair_style": "short",
+      "bg_color": "#CFE8FF",
+      "shading": true,
+      "eyes_open": true,
+      "walk_phase": 1,
+      "outline_thick": false,
+      "diff_regions": [[125, 190, 155, 80]]
+    },
+    "alt_text": "Frame 11 (remote branch walk-timing) — bouncier paw contact pose."
+  }
+]

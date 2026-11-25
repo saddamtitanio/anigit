@@ -1,0 +1,65 @@
+{
+  "current_branch": "main",
+  "local": [
+    {
+      "name": "main",
+      "head": "v18",
+      "author": "Everyone",
+      "updated": "Today, 09:20",
+      "commit_count": 15,
+      "description": "Primary animation timeline for Mochi Cat Walk Cycle"
+    },
+    {
+      "name": "feature/hair-rework",
+      "head": "b1",
+      "base": "v15",
+      "author": "Mina (Teammate A)",
+      "updated": "Yesterday, 19:05",
+      "commit_count": 1,
+      "description": "Alternative indigo spiky hair experiment (touches Hair-colour — conflicts with main)"
+    },
+    {
+      "name": "bg-cleanup",
+      "head": "b2",
+      "base": "v16",
+      "author": "David Bowie",
+      "updated": "Yesterday, 11:30",
+      "commit_count": 1,
+      "description": "Sky clouds and hills cleanup (only touches Background layers — auto-merges cleanly)"
+    }
+  ],
+  "remote": [
+    {
+      "name": "main",
+      "head": "v18",
+      "author": "Everyone",
+      "updated": "1 hour ago",
+      "commits_not_local": 1,
+      "preview_commit": "v18"
+    },
+    {
+      "name": "feature/hair-rework",
+      "head": "b1",
+      "author": "Mina (Teammate A)",
+      "updated": "Yesterday",
+      "commits_not_local": 0,
+      "preview_commit": "b1"
+    },
+    {
+      "name": "bg-cleanup",
+      "head": "b2",
+      "author": "David Bowie",
+      "updated": "Yesterday",
+      "commits_not_local": 0,
+      "preview_commit": "b2"
+    },
+    {
+      "name": "walk-timing",
+      "head": "r1",
+      "author": "Mina (Teammate A)",
+      "updated": "3 days ago",
+      "commits_not_local": 2,
+      "preview_commit": "r1"
+    }
+  ]
+}

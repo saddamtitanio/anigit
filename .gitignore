@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_check/
+.pytest_cache/
+.anigit/
+.backtrack/
+*.kra~
+.DS_Store
+Thumbs.db
+.sim_settings.json

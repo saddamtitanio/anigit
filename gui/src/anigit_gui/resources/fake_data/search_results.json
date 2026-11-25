@@ -1,0 +1,229 @@
+{
+  "cutoff": 0.42,
+  "queries": {
+    "when i changed the hair": [
+      {
+        "commit_id": "v18",
+        "score": 0.87,
+        "strength": "Strong",
+        "why_matched": "Matched note: \"Redrew the hair outline\" and layer: Hair-linework (redrawn)"
+      },
+      {
+        "commit_id": "v17",
+        "score": 0.82,
+        "strength": "Strong",
+        "why_matched": "Matched note: \"Longer hair, auburn colour\" and layer: Hair-colour (redrawn)"
+      },
+      {
+        "commit_id": "v13",
+        "score": 0.74,
+        "strength": "Medium",
+        "why_matched": "Matched note: \"Blocked in hair colour\" and layer: Hair-colour (added)"
+      },
+      {
+        "commit_id": "v16",
+        "score": 0.61,
+        "strength": "Medium",
+        "why_matched": "Matched layer: Hair-colour (redrawn); note is short (\"fix\")"
+      }
+    ],
+    "brown hair": [
+      {
+        "commit_id": "v18",
+        "score": 0.79,
+        "strength": "Strong",
+        "why_matched": "Matched note: \"Redrew the hair outline\" and layer: Hair-linework (word \"brown\" not in text)"
+      },
+      {
+        "commit_id": "v17",
+        "score": 0.75,
+        "strength": "Medium",
+        "why_matched": "Matched note: \"Longer hair, auburn colour\" and layer: Hair-colour (word \"brown\" not in text)"
+      },
+      {
+        "commit_id": "v7",
+        "score": 0.64,
+        "strength": "Medium",
+        "why_matched": "Matched note: \"brown hair\" (default layers: Layer 12, Layer 14)"
+      },
+      {
+        "commit_id": "v13",
+        "score": 0.52,
+        "strength": "Weak",
+        "why_matched": "Matched note: \"Blocked in hair colour\" and layer: Hair-colour (no colour word in note)"
+      }
+    ],
+    "ganti warna rambut": [
+      {
+        "commit_id": "v15",
+        "score": 0.88,
+        "strength": "Strong",
+        "why_matched": "Matched original Indonesian note: \"ganti warna rambut\" (layer: Hair-colour)"
+      },
+      {
+        "commit_id": "v12",
+        "score": 0.69,
+        "strength": "Medium",
+        "why_matched": "Matched original Indonesian note: \"Rambut belakang\" (layer: Hair-back)"
+      },
+      {
+        "commit_id": "v17",
+        "score": 0.56,
+        "strength": "Weak",
+        "why_matched": "Weak cross-language link to note: \"Longer hair, auburn colour\" and layer: Hair-colour"
+      }
+    ],
+    "yesterday": [
+      {
+        "commit_id": "v14",
+        "score": 0.54,
+        "strength": "Weak",
+        "why_matched": "Matched general commit text only — \"yesterday\" is treated as an ordinary word, not a date"
+      },
+      {
+        "commit_id": "v8",
+        "score": 0.49,
+        "strength": "Weak",
+        "why_matched": "Matched general commit text only — use the date filter for time ranges"
+      },
+      {
+        "commit_id": "v17",
+        "score": 0.46,
+        "strength": "Weak",
+        "why_matched": "Matched general commit text only — use the date filter for time ranges"
+      }
+    ]
+  },
+  "woz_rounds": {
+    "1": {
+      "label": "Round 1 — Limit 1: Picture-only detail (Hair before it turned auburn)",
+      "results": [
+        {
+          "commit_id": "v18",
+          "score": 0.86,
+          "strength": "Strong",
+          "why_matched": "Matched note: \"Redrew the hair outline\" and layer: Hair-linework",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v17",
+          "score": 0.78,
+          "strength": "Medium",
+          "why_matched": "Matched note: \"Longer hair, auburn colour\" and layer: Hair-colour",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v13",
+          "score": 0.71,
+          "strength": "Medium",
+          "why_matched": "Matched note: \"Blocked in hair colour\" and layer: Hair-colour",
+          "woz_correct": true
+        }
+      ]
+    },
+    "2": {
+      "label": "Round 2 — Limit 2: Short or empty note (Version where shading was added)",
+      "results": [
+        {
+          "commit_id": "v9",
+          "score": 0.81,
+          "strength": "Strong",
+          "why_matched": "Matched layer: Shading (redrawn); commit has no note",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v10",
+          "score": 0.76,
+          "strength": "Medium",
+          "why_matched": "Matched layers: Shading, Eyes; commit has no note",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v11",
+          "score": 0.72,
+          "strength": "Medium",
+          "why_matched": "Matched note: \"Added shading layer\" and layer: Shading (added)",
+          "woz_correct": true
+        }
+      ]
+    },
+    "3": {
+      "label": "Round 3 — Limit 3: Default layer names (Version where new layer was drawn)",
+      "results": [
+        {
+          "commit_id": "v5",
+          "score": 0.79,
+          "strength": "Strong",
+          "why_matched": "Matched default layer: Layer 12 (added)",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v7",
+          "score": 0.74,
+          "strength": "Medium",
+          "why_matched": "Matched default layers: Layer 12, Layer 14",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v6",
+          "score": 0.68,
+          "strength": "Medium",
+          "why_matched": "Matched default layer: Layer 13 (added)",
+          "woz_correct": true
+        }
+      ]
+    },
+    "4": {
+      "label": "Round 4 — Limit 4: Mixed languages (ganti warna rambut)",
+      "results": [
+        {
+          "commit_id": "v14",
+          "score": 0.77,
+          "strength": "Strong",
+          "why_matched": "Weak cross-language link to note: \"Cleaned up the walk arc\"",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v12",
+          "score": 0.73,
+          "strength": "Medium",
+          "why_matched": "Matched original Indonesian note: \"Rambut belakang\" (layer: Hair-back)",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v15",
+          "score": 0.69,
+          "strength": "Medium",
+          "why_matched": "Matched original Indonesian note: \"ganti warna rambut\" (layer: Hair-colour)",
+          "woz_correct": true
+        }
+      ]
+    },
+    "5": {
+      "label": "Round 5 — Limit 5: Time or order words (Before the background change)",
+      "results": [
+        {
+          "commit_id": "v8",
+          "score": 0.84,
+          "strength": "Strong",
+          "why_matched": "Matched note: \"Changed sky background to light blue\" (time word \"before\" ignored)",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v4",
+          "score": 0.71,
+          "strength": "Medium",
+          "why_matched": "Matched layer: Background-sky (added) — much earlier version",
+          "woz_correct": false
+        },
+        {
+          "commit_id": "v7",
+          "score": 0.66,
+          "strength": "Medium",
+          "why_matched": "Version right before background change (warm cream sky on Frame 6)",
+          "woz_correct": true
+        }
+      ]
+    }
+  }
+}

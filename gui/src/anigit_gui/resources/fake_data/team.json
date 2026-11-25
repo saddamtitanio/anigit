@@ -1,0 +1,70 @@
+{
+  "server_url": "https://studio-server.local/mochi-cat-walk",
+  "signed_in": false,
+  "username": "bob.ross",
+  "published": true,
+  "ahead": 2,
+  "behind": 1,
+  "members": [
+    {
+      "name": "David Bowie",
+      "username": "david.bowie",
+      "role": "Owner"
+    },
+    {
+      "name": "Bob Ross",
+      "username": "bob.ross",
+      "role": "Write"
+    },
+    {
+      "name": "Mina (Teammate A)",
+      "username": "mina",
+      "role": "Write"
+    },
+    {
+      "name": "Sam (Reviewer)",
+      "username": "sam",
+      "role": "Read"
+    }
+  ],
+  "activity": [
+    {
+      "author": "Bob Ross",
+      "action": "pushed 1 version to main",
+      "note": "Redrew the hair outline",
+      "timestamp": "Today, 09:22"
+    },
+    {
+      "author": "Mina (Teammate A)",
+      "action": "pushed 1 version to feature/hair-rework",
+      "note": "Spiky indigo hair experiment",
+      "timestamp": "Yesterday, 19:08"
+    },
+    {
+      "author": "David Bowie",
+      "action": "pushed 1 version to bg-cleanup",
+      "note": "Soft clouds and greener hills",
+      "timestamp": "Yesterday, 11:34"
+    },
+    {
+      "author": "Mina (Teammate A)",
+      "action": "pushed 1 version to main",
+      "note": "Longer hair, auburn colour",
+      "timestamp": "Yesterday, 16:48"
+    }
+  ],
+  "layer_notes": [
+    {
+      "layer": "Hair-colour",
+      "author": "Mina (Teammate A)",
+      "note": "I'm working on Hair-colour on feature/hair-rework until Friday.",
+      "updated": "Yesterday"
+    },
+    {
+      "layer": "Background-sky",
+      "author": "David Bowie",
+      "note": "Polishing cloud gradients on bg-cleanup.",
+      "updated": "Yesterday"
+    }
+  ]
+}
