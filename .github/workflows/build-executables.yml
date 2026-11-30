@@ -40,27 +40,31 @@ jobs:
         working-directory: gui
         run: pyinstaller --clean --noconfirm backtrack.spec
 
-      - name: Package Windows executable
-        if: runner.os == 'Windows'
-        working-directory: gui/dist
-        shell: pwsh
-        run: Compress-Archive -Path Backtrack.exe -DestinationPath Backtrack-Windows.zip
-
-      - name: Package macOS app bundle
+      - name: Package macOS app bundle (preserves symlinks & permissions)
         if: runner.os == 'macOS'
         working-directory: gui/dist
         run: ditto -c -k --sequesterRsrc --keepParent Backtrack.app Backtrack-macOS.zip
 
-      - name: Package Linux executable
-        if: runner.os == 'Linux'
-        working-directory: gui/dist
-        run: tar -czf Backtrack-Linux.tar.gz Backtrack
-
-      - name: Upload downloadable artifact
+      - name: Upload Windows executable
+        if: runner.os == 'Windows'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact_name }}
-          path: |
-            gui/dist/*.zip
-            gui/dist/*.tar.gz
+          name: Backtrack-Windows
+          path: gui/dist/Backtrack.exe
+          retention-days: 30
+
+      - name: Upload macOS app bundle
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Backtrack-macOS
+          path: gui/dist/Backtrack-macOS.zip
+          retention-days: 30
+
+      - name: Upload Linux executable
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Backtrack-Linux
+          path: gui/dist/Backtrack
           retention-days: 30
