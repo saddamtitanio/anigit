@@ -75,7 +75,7 @@ class FakeBackend:
         self._rng = random.Random()
         self.call_count = 0
         self.random_failure_rate = 0.125  # ~1 in 8 calls
-        self.random_failures_enabled = True
+        self.random_failures_enabled = False
         self.fail_next_call = False
 
         # Network / facilitator simulation flags
