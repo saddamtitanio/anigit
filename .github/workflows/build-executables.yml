@@ -2,9 +2,17 @@ name: Build Backtrack Executables
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (e.g. v0.1.0)"
+        required: false
+        default: "v0.1.0"
   push:
     tags:
       - "v*"
+
+permissions:
+  contents: write
 
 jobs:
   build-win-mac:
@@ -85,11 +93,35 @@ jobs:
 
       - name: Build standalone Linux executable
         working-directory: gui
-        run: pyinstaller --clean --noconfirm backtrack.spec
+        run: |
+          pyinstaller --clean --noconfirm backtrack.spec
+          mv dist/Backtrack dist/Backtrack-Linux
 
       - name: Upload Linux executable
         uses: actions/upload-artifact@v4
         with:
           name: Backtrack-Linux
-          path: gui/dist/Backtrack
+          path: gui/dist/Backtrack-Linux
           retention-days: 30
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-win-mac, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+          name: Backtrack (${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }})
+          make_latest: true
+          files: |
+            release-files/Backtrack.exe
+            release-files/Backtrack-macOS.zip
+            release-files/Backtrack-Linux
