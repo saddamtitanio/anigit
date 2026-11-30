@@ -18,7 +18,7 @@ jobs:
             artifact_name: Backtrack-Windows
           - os: macos-latest
             artifact_name: Backtrack-macOS
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             artifact_name: Backtrack-Linux
 
     steps:
