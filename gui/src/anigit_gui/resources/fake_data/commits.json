@@ -62,7 +62,9 @@
     "timestamp": "2026-11-23 19:10",
     "days_ago": 2,
     "note": "fix",
-    "damaged": false,
+    "damaged": true,
+    "damage_reason": "Two layer pixel tiles (Hair-colour/frame0012.tile and Layer13/frame0012.tile) are missing from the stored history.",
+    "nearest_good_id": "v15",
     "changed_layers": [
       {"name": "Hair-colour", "change": "redrawn"},
       {"name": "Layer 13", "change": "added"}
@@ -197,9 +199,7 @@
     "timestamp": "2026-11-17 18:00",
     "days_ago": 8,
     "note": "Added shading layer",
-    "damaged": true,
-    "damage_reason": "Two layer pixel tiles (Shading/frame0008.tile and Hair-colour/frame0008.tile) are missing from the stored history.",
-    "nearest_good_id": "v10",
+    "damaged": false,
     "changed_layers": [
       {"name": "Shading", "change": "added"},
       {"name": "Eyes", "change": "renamed"}
@@ -215,7 +215,7 @@
       "outline_thick": false,
       "diff_regions": [[140, 100, 110, 120]]
     },
-    "alt_text": "Frame 8 — shading layer added under chin and paws, dark brown hair, blue sky (history data damaged)."
+    "alt_text": "Frame 8 — shading layer added under chin and paws, dark brown hair, blue sky."
   },
   {
     "id": "v10",

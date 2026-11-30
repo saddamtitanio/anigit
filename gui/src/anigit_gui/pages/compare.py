@@ -206,10 +206,9 @@ class CompareScreen(QWidget):
         ov_l.addLayout(ov_ctrl)
 
         lbl_kb = QLabel(
-            "Keyboard control: Focus the slider (Tab) and press Left/Right arrows (±2%), "
-            "Shift + Left/Right (±10%), Home (0%), or End (100%)."
+            "Keyboard: Tab to slider, Left/Right arrows (±2%), Shift + Left/Right (±10%), Home / End."
         )
-        lbl_kb.setObjectName("InfoBox")
+        lbl_kb.setObjectName("MutedText")
         lbl_kb.setWordWrap(True)
         ov_l.addWidget(lbl_kb)
 
@@ -233,7 +232,7 @@ class CompareScreen(QWidget):
         dl.addWidget(lbl_diff_sub)
 
         self.diff_list_layout = QVBoxLayout()
-        self.diff_list_layout.setSpacing(6)
+        self.diff_list_layout.setSpacing(0)
         dl.addLayout(self.diff_list_layout)
         dl.addStretch(1)
 
@@ -341,17 +340,19 @@ class CompareScreen(QWidget):
             return
 
         for d in diffs:
-            card = QFrame()
-            card.setObjectName("Card")
-            cl = QHBoxLayout(card)
-            cl.setContentsMargins(8, 6, 8, 6)
-            badge = QLabel(format_change_chip(d["change"]))
-            badge.setStyleSheet(tag_badge_style(d["change"], self.backend.text_scale))
-            cl.addWidget(badge)
+            row = QFrame()
+            row.setObjectName("LayerRow")
+            cl = QHBoxLayout(row)
+            cl.setContentsMargins(4, 7, 4, 7)
+            cl.setSpacing(10)
             lbl_n = QLabel(d["name"])
             lbl_n.setWordWrap(True)
             cl.addWidget(lbl_n, 1)
-            self.diff_list_layout.addWidget(card)
+            badge = QLabel(format_change_chip(d["change"]))
+            badge.setStyleSheet(tag_badge_style(d["change"], self.backend.text_scale))
+            badge.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            cl.addWidget(badge, 0, Qt.AlignRight | Qt.AlignVCenter)
+            self.diff_list_layout.addWidget(row)
 
     def _render_views(self) -> None:
         if not self._commit_a or not self._commit_b:

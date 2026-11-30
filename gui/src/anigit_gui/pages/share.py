@@ -112,7 +112,7 @@ class SharingDialog(QDialog):
         sil.setContentsMargins(12, 12, 12, 12)
         sil.setSpacing(8)
 
-        lbl_si = QLabel("Team server sign-in (I1)")
+        lbl_si = QLabel("Team server sign-in")
         lbl_si.setObjectName("SectionTitle")
         sil.addWidget(lbl_si)
 
@@ -159,7 +159,7 @@ class SharingDialog(QDialog):
         scl.setContentsMargins(12, 12, 12, 12)
         scl.setSpacing(8)
 
-        lbl_sync = QLabel("Publish, Push & Pull (I2–I5)")
+        lbl_sync = QLabel("Publish, Push & Pull")
         lbl_sync.setObjectName("SectionTitle")
         scl.addWidget(lbl_sync)
 
@@ -217,7 +217,7 @@ class SharingDialog(QDialog):
         lay.setContentsMargins(12, 12, 12, 12)
         lay.setSpacing(10)
 
-        lbl = QLabel("Team members (I8)")
+        lbl = QLabel("Team members")
         lbl.setObjectName("SectionTitle")
         lay.addWidget(lbl)
 
@@ -260,7 +260,7 @@ class SharingDialog(QDialog):
         lay.setContentsMargins(12, 12, 12, 12)
         lay.setSpacing(8)
 
-        lbl = QLabel("Team activity (I9)")
+        lbl = QLabel("Team activity")
         lbl.setObjectName("SectionTitle")
         lay.addWidget(lbl)
 
@@ -282,7 +282,7 @@ class SharingDialog(QDialog):
         lay.setContentsMargins(12, 12, 12, 12)
         lay.setSpacing(10)
 
-        lbl = QLabel("Layer notes (J5)")
+        lbl = QLabel("Layer notes")
         lbl.setObjectName("SectionTitle")
         lay.addWidget(lbl)
 

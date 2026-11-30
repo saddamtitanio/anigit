@@ -57,43 +57,45 @@ class CommitPanel(QWidget):
         hdr.addWidget(self.lbl_count)
         layout.addLayout(hdr)
 
-        # C3 Unsaved-work warning banner
+        # C3 Unsaved-work notice (single compact strip, no nested boxes)
         self.unsaved_frame = QFrame()
-        self.unsaved_frame.setObjectName("Card")
+        self.unsaved_frame.setObjectName("InlineNotice")
         uf_l = QVBoxLayout(self.unsaved_frame)
-        uf_l.setContentsMargins(8, 8, 8, 8)
-        self.lbl_unsaved = QLabel(
-            "Reminder: Save your file in Krita (Ctrl+S) before committing. "
-            "Backtrack only sees what is inside the saved .kra file."
-        )
-        self.lbl_unsaved.setObjectName("WarningBox")
+        uf_l.setContentsMargins(6, 8, 6, 8)
+        uf_l.setSpacing(6)
+        self.lbl_unsaved = QLabel("Save in Krita (Ctrl+S) before committing.")
+        self.lbl_unsaved.setStyleSheet("color: #e5b24c;")
         self.lbl_unsaved.setWordWrap(True)
         uf_l.addWidget(self.lbl_unsaved)
 
         uf_btns = QHBoxLayout()
-        btn_refresh = QPushButton("Check .kra again")
+        uf_btns.setSpacing(6)
+        btn_refresh = QPushButton("Recheck .kra")
+        btn_refresh.setObjectName("SubtleButton")
         btn_refresh.clicked.connect(self.refresh_changes)
         uf_btns.addWidget(btn_refresh)
         btn_dismiss = QPushButton("Dismiss")
+        btn_dismiss.setObjectName("SubtleButton")
         btn_dismiss.clicked.connect(self._dismiss_unsaved)
         uf_btns.addWidget(btn_dismiss)
+        uf_btns.addStretch(1)
         uf_l.addLayout(uf_btns)
         layout.addWidget(self.unsaved_frame)
 
-        # C1 Changed layers list
+        # C1 Changed layers list (flat hairline rows, layer name first)
         self.layers_container = QVBoxLayout()
-        self.layers_container.setSpacing(6)
+        self.layers_container.setSpacing(0)
         layout.addLayout(self.layers_container)
 
-        # Default layer-name tip (Report §3.3 Limit 3)
+        # Default layer-name hint (quiet muted caption, no callout box)
         self.lbl_default_tip = QLabel("")
-        self.lbl_default_tip.setObjectName("InfoBox")
+        self.lbl_default_tip.setObjectName("MutedText")
         self.lbl_default_tip.setWordWrap(True)
         self.lbl_default_tip.setVisible(False)
         layout.addWidget(self.lbl_default_tip)
 
         # C2 Commit box (optional note)
-        lbl_note = QLabel("Commit note (optional — empty note is allowed)")
+        lbl_note = QLabel("Note (optional)")
         lbl_note.setObjectName("SubTitle")
         lbl_note.setWordWrap(True)
         layout.addWidget(lbl_note)
@@ -111,9 +113,8 @@ class CommitPanel(QWidget):
         self.btn_commit.clicked.connect(self._do_commit)
         layout.addWidget(self.btn_commit)
 
-        # Helper to simulate a Krita edit when working tree is clean (for WoZ demo flow)
-        self.btn_sim_edit = QPushButton("Simulate new Krita save")
-        self.btn_sim_edit.setToolTip("Wizard of Oz helper: simulate saving new layer edits in Krita")
+        self.btn_sim_edit = QPushButton("Check Krita file for changes")
+        self.btn_sim_edit.setToolTip("Re-read the saved .kra file to check for new layer changes")
         self.btn_sim_edit.clicked.connect(self._simulate_edit)
         self.btn_sim_edit.setVisible(False)
         layout.addWidget(self.btn_sim_edit)
@@ -171,18 +172,19 @@ class CommitPanel(QWidget):
         default_names = []
         for ch in changes:
             row_card = QFrame()
-            row_card.setObjectName("Card")
+            row_card.setObjectName("LayerRow")
             rl = QHBoxLayout(row_card)
-            rl.setContentsMargins(8, 6, 8, 6)
-            rl.setSpacing(8)
-
-            badge = QLabel(format_change_chip(ch["change"]))
-            badge.setStyleSheet(tag_badge_style(ch["change"], self.backend.text_scale))
-            rl.addWidget(badge, 0, Qt.AlignVCenter)
+            rl.setContentsMargins(4, 7, 4, 7)
+            rl.setSpacing(10)
 
             name_lbl = QLabel(ch["name"])
             name_lbl.setWordWrap(True)
             rl.addWidget(name_lbl, 1)
+
+            badge = QLabel(format_change_chip(ch["change"]))
+            badge.setStyleSheet(tag_badge_style(ch["change"], self.backend.text_scale))
+            badge.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            rl.addWidget(badge, 0, Qt.AlignRight | Qt.AlignVCenter)
             self.layers_container.addWidget(row_card)
 
             if ch["name"].startswith("Layer "):
@@ -190,8 +192,7 @@ class CommitPanel(QWidget):
 
         if default_names:
             self.lbl_default_tip.setText(
-                f"Tip: {', '.join(default_names)} still use default Krita names. "
-                "Giving layers descriptive names (like Hair-colour) makes search work much better later."
+                f"{', '.join(default_names)} use default names — renaming layers in Krita helps search."
             )
             self.lbl_default_tip.setVisible(True)
         else:

@@ -11,14 +11,30 @@ import copy
 import json
 import os
 import random
+import sys
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Callable, Optional
 
-DATA_DIR = Path(__file__).parent / "resources" / "fake_data"
-SETTINGS_FILE = DATA_DIR / ".sim_settings.json"
+
+def _get_data_dir() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS) / "anigit_gui" / "resources" / "fake_data"
+    return Path(__file__).parent / "resources" / "fake_data"
+
+
+def _get_settings_file() -> Path:
+    if getattr(sys, "frozen", False):
+        user_dir = Path.home() / ".backtrack_sim"
+        user_dir.mkdir(parents=True, exist_ok=True)
+        return user_dir / "sim_settings.json"
+    return _get_data_dir() / ".sim_settings.json"
+
+
+DATA_DIR = _get_data_dir()
+SETTINGS_FILE = _get_settings_file()
 
 ProgressCallback = Optional[Callable[[int, str], None]]
 
@@ -697,13 +713,13 @@ class FakeBackend:
                     for ln in layer_names:
                         if tok in ln.lower():
                             score += 0.42
-                            hits.append(f"layer: {ln}")
+                            hits.append(f'layer "{ln}"')
                     if tok in note_l:
                         score += 0.35
-                        hits.append(f'note: "{c.get("note", "")}"')
+                        hits.append(f'note "{c.get("note", "")}"')
                     if tok in c.get("author", "").lower():
                         score += 0.20
-                        hits.append(f"author: {c.get('author')}")
+                        hits.append(f"author {c.get('author')}")
                 score = min(0.92, round(score, 2))
                 if score >= cutoff:
                     strength = "Strong" if score >= 0.78 else ("Medium" if score >= 0.60 else "Weak")
@@ -713,7 +729,7 @@ class FakeBackend:
                             "commit_id": c["id"],
                             "score": score,
                             "strength": strength,
-                            "why_matched": "Matched " + ", ".join(unique_hits[:3]),
+                            "why_matched": ", ".join(unique_hits[:3]),
                             "commit": c,
                         }
                     )

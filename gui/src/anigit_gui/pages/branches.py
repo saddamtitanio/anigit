@@ -333,7 +333,7 @@ class BranchesScreen(QWidget):
         )
 
     def _rename_branch(self, old_name: str) -> None:
-        new_name, ok = QInputDialog.getText(self, "Rename branch (G3)", f"New name for '{old_name}':", text=old_name)
+        new_name, ok = QInputDialog.getText(self, "Rename branch", f"New name for '{old_name}':", text=old_name)
         if not ok or not new_name.strip():
             return
         self.runner.run(
@@ -348,7 +348,7 @@ class BranchesScreen(QWidget):
     def _delete_branch(self, name: str) -> None:
         ans = QMessageBox.question(
             self,
-            "Delete branch (G3)",
+            "Delete branch",
             f"Delete local branch '{name}'? Versions already merged into main stay in history.",
         )
         if ans != QMessageBox.Yes:

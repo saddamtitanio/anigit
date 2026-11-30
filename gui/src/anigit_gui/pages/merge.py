@@ -119,14 +119,6 @@ class MergeDialog(QDialog):
             lbl_j5.setWordWrap(True)
             lay.addWidget(lbl_j5)
 
-        hint = QLabel(
-            "Tip: Try merging 'bg-cleanup' into 'main' for an automatic merge (different layers), "
-            "or 'feature/hair-rework' into 'main' to see the conflict resolver (both edited Hair-colour)."
-        )
-        hint.setObjectName("InfoBox")
-        hint.setWordWrap(True)
-        lay.addWidget(hint)
-
         lay.addStretch(1)
 
         btns = QHBoxLayout()
@@ -265,7 +257,7 @@ class MergeDialog(QDialog):
 
         # Right: J4 visual preview
         right = QVBoxLayout()
-        lbl_pv = QLabel("Preview of merged version (J4)")
+        lbl_pv = QLabel("Preview of merged version")
         lbl_pv.setObjectName("SectionTitle")
         right.addWidget(lbl_pv)
         self.img_merged = QLabel()

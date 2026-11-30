@@ -200,7 +200,7 @@ class RestoreScreen(QWidget):
         cl.addWidget(self.lbl_alt)
 
         self.lbl_damaged_warn = QLabel(
-            "Note: This version (v11) is simulated as damaged so you can test the F2 Damaged-version recovery flow."
+            "This version's stored layer data appears incomplete and may not restore."
         )
         self.lbl_damaged_warn.setObjectName("WarningBox")
         self.lbl_damaged_warn.setWordWrap(True)
@@ -230,7 +230,7 @@ class RestoreScreen(QWidget):
         rc.addWidget(self.lbl_result)
 
         f3_row = QHBoxLayout()
-        self.btn_open_krita = QPushButton("Open restored file in Krita (F3)")
+        self.btn_open_krita = QPushButton("Open restored file in Krita")
         self.btn_open_krita.setObjectName("PrimaryButton")
         self.btn_open_krita.clicked.connect(self._open_in_krita)
         f3_row.addWidget(self.btn_open_krita)
@@ -300,7 +300,7 @@ class RestoreScreen(QWidget):
     def _open_in_krita(self) -> None:
         QMessageBox.information(
             self,
-            "Open in Krita (Simulated)",
-            f"In the full app, Krita would now launch with:\n{self._last_output_path}\n\n"
-            "(Not launching Krita in this Wizard of Oz simulation.)",
+            "Open in Krita",
+            f"Restored file saved to:\n{self._last_output_path}\n\n"
+            "Open this file in Krita to continue working.",
         )

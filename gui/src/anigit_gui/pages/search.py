@@ -24,6 +24,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -75,8 +76,8 @@ class SearchScreen(QWidget):
         hdr.addWidget(title)
         hdr.addStretch(1)
 
-        self.lbl_offline_ai = QLabel("Local AI ready (runs on this computer)")
-        self.lbl_offline_ai.setObjectName("SuccessBox")
+        self.lbl_offline_ai = QLabel("Local search index ready")
+        self.lbl_offline_ai.setObjectName("MutedText")
         hdr.addWidget(self.lbl_offline_ai)
         root.addLayout(hdr)
 
@@ -109,18 +110,11 @@ class SearchScreen(QWidget):
         # Required Disclaimers (Report §3.3 Limits 1 & 5)
         lbl_disc1 = QLabel(
             "Search reads notes and layer names, not the drawing. "
-            "Search is read-only and never changes your files."
+            "Time words like 'yesterday' are not understood yet — use the date filter."
         )
-        lbl_disc1.setObjectName("InfoBox")
+        lbl_disc1.setObjectName("MutedText")
         lbl_disc1.setWordWrap(True)
         root.addWidget(lbl_disc1)
-
-        lbl_disc2 = QLabel(
-            "Time words like 'yesterday' are not understood yet. Use the date filter."
-        )
-        lbl_disc2.setObjectName("MutedText")
-        lbl_disc2.setWordWrap(True)
-        root.addWidget(lbl_disc2)
 
         # Time-word runtime hint (shown prominently if query contains "yesterday", "before", etc.)
         self.lbl_time_warn = QLabel(
@@ -224,58 +218,86 @@ class SearchScreen(QWidget):
         else:
             self._render_active_check_card(self._current_idx)
 
-        # Also show the ranked overview list so David Bowie can see all scores & reasons
+        # Compact ranked switcher list (flat hairline rows, highlights active candidate)
+        self.lbl_all_hdr.setText(f"Ranked suggestions ({len(self._results)})")
         self.lbl_all_hdr.setVisible(True)
+        self.results_container.setSpacing(0)
         total = len(self._results)
         for idx, item in enumerate(self._results):
             c = item["commit"]
-            card = QFrame()
-            card.setObjectName("Card")
-            row = QHBoxLayout(card)
-            row.setContentsMargins(10, 8, 10, 8)
-            row.setSpacing(10)
+            is_active = idx == self._current_idx
+            is_rejected = c["id"] in self._rejected_ids
 
+            row_frame = QFrame()
+            row_frame.setObjectName("LayerRow")
+            if is_active:
+                row_frame.setStyleSheet(
+                    "QFrame#LayerRow { background-color: #242220; border: none; "
+                    "border-left: 3px solid #e5a93c; border-bottom: 1px solid #35332f; }"
+                )
+
+            row = QHBoxLayout(row_frame)
+            row.setContentsMargins(10, 8, 10, 8)
+            row.setSpacing(12)
+
+            # Rank number
+            rank_lbl = QLabel(f"#{idx + 1}")
+            rank_lbl.setStyleSheet(
+                "color: #e5b24c; font-weight: 700;" if is_active else "color: #8c867e; font-weight: 600;"
+            )
+            rank_lbl.setFixedWidth(26)
+            row.addWidget(rank_lbl)
+
+            # Compact thumbnail
             thumb = QLabel()
-            thumb.setPixmap(render_commit_pixmap(c, 96, 62, badge_text=c["id"]))
-            thumb.setFixedSize(96, 62)
+            thumb.setPixmap(render_commit_pixmap(c, 68, 44, badge_text=c["id"]))
+            thumb.setFixedSize(68, 44)
             thumb.setToolTip(c.get("alt_text", ""))
             row.addWidget(thumb)
 
+            # Title + compact meta
             col = QVBoxLayout()
             col.setSpacing(2)
-            top = QHBoxLayout()
-            badge = QLabel("AI suggestion")
-            badge.setObjectName("AiBadge")
-            top.addWidget(badge)
-            pos = QLabel(f"Result {idx + 1} of {total}")
-            pos.setObjectName("SubTitle")
-            top.addWidget(pos)
-            score_lbl = QLabel(f"{item['strength']} ({item['score']:.2f})")
-            score_lbl.setObjectName("ScoreMuted")
-            top.addWidget(score_lbl)
-            if c["id"] in self._rejected_ids:
-                rej = QLabel("Marked: No")
-                rej.setObjectName("MutedText")
-                top.addWidget(rej)
-            top.addStretch(1)
-            col.addLayout(top)
+            note_text = c.get("note") or "No note"
+            title_lbl = QLabel(note_text)
+            if not c.get("note"):
+                title_lbl.setStyleSheet("font-style: italic; color: #bfb9b0;")
+            elif is_active:
+                title_lbl.setStyleSheet("font-weight: 600; color: #f4f1ec;")
+            title_lbl.setWordWrap(True)
+            col.addWidget(title_lbl)
 
-            note_lbl = QLabel(f"{c.get('note') or 'No note'}  ·  {c['author']} · {c['timestamp']}")
-            note_lbl.setWordWrap(True)
-            col.addWidget(note_lbl)
-
-            why_lbl = QLabel(f"Why it matched: {item['why_matched']}")
-            why_lbl.setObjectName("MutedText")
-            why_lbl.setWordWrap(True)
-            col.addWidget(why_lbl)
-
+            sub_lbl = QLabel(f"{c['id']} · {c['author']} · {c['timestamp']} · {item['why_matched']}")
+            sub_lbl.setObjectName("MutedText")
+            sub_lbl.setWordWrap(True)
+            col.addWidget(sub_lbl)
             row.addLayout(col, 1)
 
-            btn_inspect = QPushButton("Check this one")
-            btn_inspect.clicked.connect(lambda _ch=False, i=idx: self._jump_to_result(i))
-            row.addWidget(btn_inspect)
+            # Score column (right-aligned)
+            score_col = QVBoxLayout()
+            score_col.setSpacing(1)
+            s_lbl = QLabel(f"{item['strength']} ({item['score']:.2f})")
+            s_lbl.setObjectName("ScoreMuted")
+            s_lbl.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            score_col.addWidget(s_lbl)
+            if is_rejected:
+                rej = QLabel("Skipped")
+                rej.setStyleSheet("color: #8c867e; font-size: 8.5pt;")
+                rej.setAlignment(Qt.AlignRight)
+                score_col.addWidget(rej)
+            row.addLayout(score_col)
 
-            self.results_container.addWidget(card)
+            if is_active:
+                active_tag = QLabel("Viewing")
+                active_tag.setStyleSheet("color: #e5b24c; font-weight: 600; padding: 0 8px;")
+                row.addWidget(active_tag)
+            else:
+                btn_inspect = QPushButton("Inspect")
+                btn_inspect.setObjectName("SubtleButton")
+                btn_inspect.clicked.connect(lambda _ch=False, i=idx: self._jump_to_result(i))
+                row.addWidget(btn_inspect)
+
+            self.results_container.addWidget(row_frame)
 
     def _jump_to_result(self, idx: int) -> None:
         self._current_idx = idx
@@ -289,87 +311,159 @@ class SearchScreen(QWidget):
         card = QFrame()
         card.setObjectName("Card")
         cl = QVBoxLayout(card)
-        cl.setContentsMargins(16, 14, 16, 14)
-        cl.setSpacing(10)
+        cl.setContentsMargins(0, 0, 0, 0)
+        cl.setSpacing(0)
 
-        # Top row: AI suggestion badge + Result X of N + score
-        top = QHBoxLayout()
+        # 1. Clean Header Strip (strictly scoped to QFrame#SearchCardHeader so styles never leak to children)
+        hdr_frame = QFrame()
+        hdr_frame.setObjectName("SearchCardHeader")
+        hdr_frame.setStyleSheet(
+            "QFrame#SearchCardHeader { background-color: #1b1a18; border: none; "
+            "border-bottom: 1px solid #35332f; border-top-left-radius: 4px; border-top-right-radius: 4px; }"
+        )
+        hdr = QHBoxLayout(hdr_frame)
+        hdr.setContentsMargins(16, 12, 16, 12)
+        hdr.setSpacing(10)
+
+        note = c.get("note") or "No note"
+        lbl_title = QLabel(note)
+        lbl_title.setObjectName("PageTitle")
+        if not c.get("note"):
+            lbl_title.setStyleSheet("font-style: italic; color: #bfb9b0;")
+        lbl_title.setWordWrap(True)
+        hdr.addWidget(lbl_title, 1)
+
+        ver_tag = QLabel(c["id"])
+        ver_tag.setObjectName("BranchPill")
+        hdr.addWidget(ver_tag)
+
         badge = QLabel("AI suggestion")
         badge.setObjectName("AiBadge")
-        top.addWidget(badge)
+        hdr.addWidget(badge)
 
-        lbl_pos = QLabel(f"Result {idx + 1} of {total}")
-        lbl_pos.setObjectName("SectionTitle")
-        top.addWidget(lbl_pos)
-        top.addStretch(1)
+        lbl_pos = QLabel(f"Result {idx + 1} of {total} · {item['strength']} ({item['score']:.2f})")
+        lbl_pos.setObjectName("ScoreMuted")
+        hdr.addWidget(lbl_pos)
+        cl.addWidget(hdr_frame)
 
-        lbl_score = QLabel(f"Match: {item['strength']}  (score: {item['score']:.2f})")
-        lbl_score.setObjectName("ScoreMuted")
-        top.addWidget(lbl_score)
-        cl.addLayout(top)
+        # 2. Two-Column Body: Visual Preview (Left) | Structured Facts & Layers (Right)
+        body = QWidget()
+        body_lay = QHBoxLayout(body)
+        body_lay.setContentsMargins(16, 16, 16, 16)
+        body_lay.setSpacing(18)
 
-        # Large preview image + alt text (Report §3.3 Limit 1, §4.2)
+        # Left column: Preview canvas + quiet caption
+        left_col = QVBoxLayout()
+        left_col.setSpacing(6)
+        img_wrap = QFrame()
+        img_wrap.setObjectName("PreviewCanvas")
+        img_wrap.setStyleSheet(
+            "QFrame#PreviewCanvas { background-color: #0d0c0b; border: 1px solid #2f2d2a; border-radius: 4px; }"
+        )
+        iw_lay = QVBoxLayout(img_wrap)
+        iw_lay.setContentsMargins(8, 8, 8, 8)
         img = QLabel()
         img.setAlignment(Qt.AlignCenter)
-        img.setPixmap(render_commit_pixmap(c, 440, 280))
+        img.setPixmap(render_commit_pixmap(c, 300, 190))
         img.setToolTip(c.get("alt_text", ""))
         img.setAccessibleDescription(c.get("alt_text", ""))
-        cl.addWidget(img)
+        iw_lay.addWidget(img)
+        left_col.addWidget(img_wrap)
 
-        lbl_alt = QLabel(f"Image description: {c.get('alt_text', '')}")
+        lbl_alt = QLabel(c.get("alt_text", ""))
         lbl_alt.setObjectName("MutedText")
+        lbl_alt.setStyleSheet("font-style: italic;")
         lbl_alt.setWordWrap(True)
-        cl.addWidget(lbl_alt)
+        left_col.addWidget(lbl_alt)
+        left_col.addStretch(1)
+        body_lay.addLayout(left_col, 4)
 
-        # Commit metadata & note
-        note = c.get("note") or "No note"
-        lbl_note = QLabel(f"Commit note: {note}")
-        lbl_note.setObjectName("SubTitle")
-        lbl_note.setWordWrap(True)
-        cl.addWidget(lbl_note)
+        # Right column: Clean Key-Value Fact Rows (VBox of HBox so wrapped text NEVER clips)
+        right_col = QVBoxLayout()
+        right_col.setSpacing(10)
 
-        lbl_meta = QLabel(f"Version {c['id']} · Author: {c['author']} · Time: {c['timestamp']} · Branch: {c['branch']}")
-        lbl_meta.setObjectName("MutedText")
-        lbl_meta.setWordWrap(True)
-        cl.addWidget(lbl_meta)
+        facts_box = QVBoxLayout()
+        facts_box.setSpacing(6)
+        facts = [
+            ("AUTHOR", c["author"], False),
+            ("SAVED", c["timestamp"], False),
+            ("BRANCH", c["branch"], False),
+            ("MATCHED", item["why_matched"], True),
+        ]
+        for k_text, v_text, highlight in facts:
+            f_row = QHBoxLayout()
+            f_row.setSpacing(12)
+            k_lbl = QLabel(k_text)
+            k_lbl.setFixedWidth(74)
+            k_lbl.setStyleSheet("color: #8c867e; font-size: 8pt; font-weight: 600; letter-spacing: 0.4px;")
+            v_lbl = QLabel(v_text)
+            v_lbl.setWordWrap(True)
+            if highlight:
+                v_lbl.setStyleSheet("color: #e5b24c; font-weight: 500;")
+            f_row.addWidget(k_lbl, 0, Qt.AlignTop)
+            f_row.addWidget(v_lbl, 1, Qt.AlignTop)
+            facts_box.addLayout(f_row)
+        right_col.addLayout(facts_box)
 
-        # Changed layers with badges
-        lay_row = QHBoxLayout()
-        lay_row.addWidget(QLabel("Changed layers:"))
+        # Flat changed layers section
+        layers_hdr = QLabel("CHANGED LAYERS")
+        layers_hdr.setStyleSheet(
+            "color: #8c867e; font-size: 8pt; font-weight: 600; letter-spacing: 0.4px; padding-top: 4px;"
+        )
+        right_col.addWidget(layers_hdr)
+
+        layers_box = QVBoxLayout()
+        layers_box.setSpacing(0)
         for l in c.get("changed_layers", []):
-            b = QLabel(f"{format_change_chip(l['change'])} · {l['name']}")
-            b.setStyleSheet(tag_badge_style(l["change"], self.backend.text_scale))
-            lay_row.addWidget(b)
-        lay_row.addStretch(1)
-        cl.addLayout(lay_row)
+            l_row = QFrame()
+            l_row.setObjectName("LayerRow")
+            lr = QHBoxLayout(l_row)
+            lr.setContentsMargins(2, 5, 2, 5)
+            lr.setSpacing(8)
+            ln = QLabel(l["name"])
+            ln.setWordWrap(True)
+            lr.addWidget(ln, 1)
+            lb = QLabel(format_change_chip(l["change"]))
+            lb.setStyleSheet(tag_badge_style(l["change"], self.backend.text_scale))
+            lb.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            lr.addWidget(lb, 0, Qt.AlignRight | Qt.AlignVCenter)
+            layers_box.addWidget(l_row)
+        right_col.addLayout(layers_box)
+        right_col.addStretch(1)
 
-        # "Why it matched" explanation (Report §3.3 Limits 3 & 4)
-        lbl_why = QLabel(f"Why it matched: {item['why_matched']}")
-        lbl_why.setObjectName("InfoBox")
-        lbl_why.setWordWrap(True)
-        cl.addWidget(lbl_why)
+        body_lay.addLayout(right_col, 6)
+        cl.addWidget(body)
 
-        # Mandatory Human-in-the-Loop Question (Report §4.1, §4.2) — NO Restore button here!
+        # 3. Anchored Decision Footer (strictly scoped to QFrame#SearchHitlFooter so buttons keep their styles!)
         hitl = QFrame()
-        hitl.setObjectName("Card")
+        hitl.setObjectName("SearchHitlFooter")
+        hitl.setStyleSheet(
+            "QFrame#SearchHitlFooter { background-color: #181715; border: none; "
+            "border-top: 1px solid #35332f; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }"
+        )
         hl = QHBoxLayout(hitl)
-        hl.setContentsMargins(12, 10, 12, 10)
+        hl.setContentsMargins(16, 12, 16, 12)
         hl.setSpacing(10)
 
-        lbl_q = QLabel("Is this the one? Nothing changes until you confirm.")
+        q_col = QVBoxLayout()
+        q_col.setSpacing(1)
+        lbl_q = QLabel("Is this the one?")
         lbl_q.setObjectName("SubTitle")
-        lbl_q.setWordWrap(True)
-        hl.addWidget(lbl_q, 1)
+        q_col.addWidget(lbl_q)
+        lbl_sub = QLabel("Nothing changes until you confirm.")
+        lbl_sub.setObjectName("MutedText")
+        q_col.addWidget(lbl_sub)
+        hl.addLayout(q_col, 1)
 
         btn_cmp = QPushButton("Compare")
         btn_cmp.clicked.connect(lambda: self.compare_requested.emit(c["id"]))
         hl.addWidget(btn_cmp)
 
-        btn_no = QPushButton("No — show next")
+        btn_no = QPushButton("No, show next")
         btn_no.clicked.connect(lambda: self._answer_no(c["id"]))
         hl.addWidget(btn_no)
 
-        btn_yes = QPushButton("Yes — this is the one")
+        btn_yes = QPushButton("Yes, this is the one")
         btn_yes.setObjectName("PrimaryButton")
         btn_yes.clicked.connect(lambda: self._answer_yes(c["id"]))
         hl.addWidget(btn_yes)

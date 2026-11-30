@@ -23,14 +23,14 @@ from __future__ import annotations
 
 BASE_FONT_PT = 10
 
-# (color, symbol, label)
+# (color, label) — clean plain-text status indicators, no math symbols
 TAG_META = {
-    "added": ("#7fd18c", "+", "Added"),
-    "removed": ("#ff9c8a", "−", "Removed"),
-    "redrawn": ("#7db9f5", "≈", "Redrawn"),
-    "renamed": ("#6fd3c8", "Aa", "Renamed"),
-    "settings changed": ("#d6cdb9", "•", "Settings changed"),
-    "differs from a": ("#bfb9b0", "≠", "Differs from A"),
+    "added": ("#7fd18c", "Added"),
+    "removed": ("#ff9c8a", "Removed"),
+    "redrawn": ("#7db9f5", "Redrawn"),
+    "renamed": ("#6fd3c8", "Renamed"),
+    "settings changed": ("#cfc6b4", "Settings"),
+    "differs from a": ("#bfb9b0", "Changed"),
 }
 
 
@@ -39,21 +39,21 @@ def scaled_pt(base_pt: float, scale_pct: int) -> int:
 
 
 def format_change_chip(change_type: str) -> str:
-    """Format layer change chip text exactly like Figma's ChangeRow component."""
+    """Return clean human-readable layer status label."""
     key = change_type.strip().lower()
     if key in TAG_META:
-        _, sym, lbl = TAG_META[key]
-        return f"{sym}  {lbl}"
-    return f"•  {change_type.capitalize()}"
+        return TAG_META[key][1]
+    return change_type.capitalize()
 
 
 def tag_badge_style(change_type: str, scale_pct: int = 100) -> str:
+    """Restrained, borderless status text (no clunky outlined pills)."""
     key = change_type.strip().lower()
-    color = TAG_META.get(key, ("#d6cdb9", "•", change_type))[0]
+    color = TAG_META.get(key, ("#cfc6b4", change_type))[0]
     small = scaled_pt(8.5, scale_pct)
     return (
-        f"background-color: transparent; color: {color}; border: 1px solid {color}; "
-        f"border-radius: 4px; padding: 2px 7px; font-size: {small}pt; font-weight: 600;"
+        f"background-color: transparent; color: {color}; border: none; "
+        f"padding: 0px 2px; font-size: {small}pt; font-weight: 600;"
     )
 
 
@@ -97,15 +97,42 @@ def build_stylesheet(scale_pct: int = 100) -> str:
     }}
 
     QFrame#Card, QGroupBox {{
-        background-color: #2a2826;
-        border: 1px solid #3a3733;
-        border-radius: 8px;
+        background-color: #21201e;
+        border: 1px solid #35332f;
+        border-radius: 4px;
     }}
 
     QFrame#InnerWell {{
-        background-color: #1e1d1b;
-        border: 1px solid #3a3733;
-        border-radius: 6px;
+        background-color: #1a1917;
+        border: 1px solid #2f2d2a;
+        border-radius: 4px;
+    }}
+
+    QFrame#LayerRow {{
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid #2c2a27;
+    }}
+
+    QFrame#InlineNotice {{
+        background-color: #1d1b18;
+        border: none;
+        border-bottom: 1px solid #35332f;
+    }}
+
+    QPushButton#SubtleButton {{
+        background-color: transparent;
+        color: #bfb9b0;
+        border: 1px solid #44413c;
+        border-radius: 3px;
+        padding: 3px 9px;
+        font-size: {small}pt;
+        font-weight: 500;
+    }}
+
+    QPushButton#SubtleButton:hover {{
+        background-color: #2a2826;
+        color: #f4f1ec;
     }}
 
     QGroupBox {{
@@ -128,16 +155,17 @@ def build_stylesheet(scale_pct: int = 100) -> str:
 
     QLabel#BrandTitle {{
         font-size: {h2}pt;
-        font-weight: 700;
-        color: #f2b84b;
+        font-weight: 600;
+        color: #f4f1ec;
+        letter-spacing: 0.2px;
     }}
 
     QLabel#BranchPill {{
-        background-color: transparent;
-        color: #f4f1ec;
-        border: 1px solid #7a756d;
-        border-radius: 12px;
-        padding: 3px 10px;
+        background-color: #21201e;
+        color: #e6e2dc;
+        border: 1px solid #4a4742;
+        border-radius: 4px;
+        padding: 2px 8px;
         font-size: {small}pt;
         font-weight: 500;
     }}
@@ -172,83 +200,88 @@ def build_stylesheet(scale_pct: int = 100) -> str:
     }}
 
     QLabel#AiBadge {{
-        background-color: #f2b84b;
-        color: #1a1100;
+        background-color: #262420;
+        color: #e5b24c;
+        border: 1px solid #594b2a;
         font-size: {small}pt;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 4px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 3px;
     }}
 
     QLabel#WarningBox {{
-        background-color: #2a2417;
-        color: #f2b84b;
-        border: 1px solid #f2b84b;
-        border-radius: 6px;
+        background-color: #211e18;
+        color: #f0c268;
+        border: 1px solid #38332a;
+        border-left: 3px solid #d9a036;
+        border-radius: 3px;
         padding: {pad_v}px {pad_h}px;
     }}
 
     QLabel#InfoBox {{
-        background-color: #1a222b;
-        color: #7db9f5;
-        border: 1px solid #7db9f5;
-        border-radius: 6px;
+        background-color: #1c1f24;
+        color: #c9d6e5;
+        border: 1px solid #32373e;
+        border-left: 3px solid #6b9fd4;
+        border-radius: 3px;
         padding: {pad_v}px {pad_h}px;
     }}
 
     QLabel#SuccessBox {{
-        background-color: #19261c;
-        color: #7fd18c;
-        border: 1px solid #7fd18c;
-        border-radius: 6px;
+        background-color: #1b221c;
+        color: #b7dfc0;
+        border: 1px solid #303a32;
+        border-left: 3px solid #68b878;
+        border-radius: 3px;
         padding: {pad_v}px {pad_h}px;
     }}
 
     QLabel#DangerBox {{
-        background-color: #2c1b19;
-        color: #ff9c8a;
-        border: 1px solid #ff9c8a;
-        border-radius: 6px;
+        background-color: #261b1a;
+        color: #f4b2a6;
+        border: 1px solid #42302e;
+        border-left: 3px solid #e07a68;
+        border-radius: 3px;
         padding: {pad_v}px {pad_h}px;
     }}
 
-    /* Button/Secondary (Figma: #2a2826 fill, #7a756d stroke, #f4f1ec text, radius 6) */
+    /* Button/Secondary */
     QPushButton {{
-        background-color: #2a2826;
+        background-color: #252422;
         color: #f4f1ec;
-        border: 1px solid #7a756d;
-        border-radius: 6px;
+        border: 1px solid #524e48;
+        border-radius: 4px;
         padding: {pad_v}px {pad_h}px;
         font-weight: 500;
     }}
 
     QPushButton:hover {{
-        background-color: #3a3733;
-        border-color: #bfb9b0;
+        background-color: #302e2b;
+        border-color: #7a756d;
     }}
 
     QPushButton:focus {{
-        border: 2px solid #f2b84b;
+        border: 2px solid #e5a93c;
         outline: none;
     }}
 
     QPushButton:disabled {{
-        background-color: #1e1d1b;
+        background-color: #1c1b19;
         color: #7a756d;
-        border-color: #3a3733;
+        border-color: #2f2d2a;
     }}
 
-    /* Button/Primary (Figma: #f2b84b fill, #1a1100 text, radius 6) */
+    /* Button/Primary */
     QPushButton#PrimaryButton {{
-        background-color: #f2b84b;
-        color: #1a1100;
-        border: 1px solid #f2b84b;
+        background-color: #e5a93c;
+        color: #181100;
+        border: 1px solid #e5a93c;
         font-weight: 600;
     }}
 
     QPushButton#PrimaryButton:hover {{
-        background-color: #f7c96d;
-        border-color: #f7c96d;
+        background-color: #edb855;
+        border-color: #edb855;
     }}
 
     QPushButton#PrimaryButton:focus {{
@@ -256,23 +289,24 @@ def build_stylesheet(scale_pct: int = 100) -> str:
     }}
 
     QPushButton#DangerButton {{
-        background-color: #2c1b19;
-        color: #ff9c8a;
-        border: 1px solid #ff9c8a;
+        background-color: #281b19;
+        color: #f4b2a6;
+        border: 1px solid #8a4a40;
         font-weight: 600;
     }}
 
     QPushButton#DangerButton:hover {{
-        background-color: #3d2420;
+        background-color: #382320;
     }}
 
-    /* NavRail item (Figma: 80x64 tile, radius 8, active = #2a2826 + #f2b84b border) */
+    /* NavRail item — calm studio left-bar active state */
     QToolButton#NavButton, QPushButton#NavButton {{
         text-align: center;
         background-color: transparent;
         color: #bfb9b0;
-        border: 1.5px solid transparent;
-        border-radius: 8px;
+        border: 1px solid transparent;
+        border-left: 3px solid transparent;
+        border-radius: 4px;
         padding: {pad_v}px 4px;
         font-size: {small}pt;
         font-weight: 500;
@@ -284,14 +318,15 @@ def build_stylesheet(scale_pct: int = 100) -> str:
     }}
 
     QToolButton#NavButton[active="true"], QPushButton#NavButton[active="true"] {{
-        background-color: #2a2826;
+        background-color: #242220;
         color: #f4f1ec;
-        border: 1.5px solid #f2b84b;
+        border: 1px solid #35332f;
+        border-left: 3px solid #e5a93c;
         font-weight: 600;
     }}
 
     QToolButton#NavButton:focus, QPushButton#NavButton:focus {{
-        border: 2px solid #f2b84b;
+        border: 2px solid #e5a93c;
     }}
 
     /* Field/Single & Field/Multiline (Figma: #121110 fill, #7a756d stroke, radius 6) */
@@ -347,10 +382,9 @@ def build_stylesheet(scale_pct: int = 100) -> str:
     }}
 
     QListWidget::item:selected {{
-        background-color: #2a2826;
+        background-color: #262421;
         color: #f4f1ec;
-        border: 1.5px solid #f2b84b;
-        border-radius: 6px;
+        border-left: 3px solid #e5a93c;
     }}
 
     QProgressBar {{

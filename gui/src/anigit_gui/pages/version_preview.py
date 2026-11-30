@@ -209,7 +209,7 @@ class TimelineScreen(QWidget):
         pv.addWidget(lbl_cl)
 
         self.pv_layers_layout = QVBoxLayout()
-        self.pv_layers_layout.setSpacing(6)
+        self.pv_layers_layout.setSpacing(0)
         pv.addLayout(self.pv_layers_layout)
         pv.addStretch(1)
 
@@ -302,15 +302,17 @@ class TimelineScreen(QWidget):
 
         for l in c.get("changed_layers", []):
             row = QFrame()
-            row.setObjectName("Card")
+            row.setObjectName("LayerRow")
             rl = QHBoxLayout(row)
-            rl.setContentsMargins(8, 6, 8, 6)
-            badge = QLabel(format_change_chip(l["change"]))
-            badge.setStyleSheet(tag_badge_style(l["change"], self.backend.text_scale))
-            rl.addWidget(badge)
+            rl.setContentsMargins(4, 7, 4, 7)
+            rl.setSpacing(10)
             lbl_n = QLabel(l["name"])
             lbl_n.setWordWrap(True)
             rl.addWidget(lbl_n, 1)
+            badge = QLabel(format_change_chip(l["change"]))
+            badge.setStyleSheet(tag_badge_style(l["change"], self.backend.text_scale))
+            badge.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+            rl.addWidget(badge, 0, Qt.AlignRight | Qt.AlignVCenter)
             self.pv_layers_layout.addWidget(row)
 
     def _emit_compare(self) -> None:
@@ -331,7 +333,7 @@ class TimelineScreen(QWidget):
         cid = self.current_commit["id"]
         text, ok = QInputDialog.getText(
             self,
-            "Edit commit note (C4)",
+            "Edit commit note",
             f"Update note for {cid} (also updates local search index):",
             text=self.current_commit.get("note", ""),
         )

@@ -146,39 +146,54 @@ class FacilitatorDialog(QDialog):
         self.accept()
 
 
-def make_nav_icon(kind: str, active: bool = False, size: int = 32) -> QIcon:
-    """Draw crisp vector sidebar icons matching the Figma NavRail components."""
+def make_nav_icon(kind: str, active: bool = False, size: int = 22) -> QIcon:
+    """Draw crisp 1.6px geometric vector icons for the left navigation rail."""
+    from PySide6.QtGui import QPainterPath
+
     pix = QPixmap(size, size)
     pix.fill(Qt.transparent)
     p = QPainter(pix)
     p.setRenderHint(QPainter.Antialiasing, True)
-    color = QColor("#f4f1ec") if active else QColor("#bfb9b0")
+    color = QColor("#f4f1ec") if active else QColor("#a8a299")
     s = size / 24.0
     p.scale(s, s)
-    pen = QPen(color, 2.0, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+    pen = QPen(color, 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
     p.setPen(pen)
     p.setBrush(Qt.NoBrush)
 
     if kind == "timeline":
-        p.drawEllipse(QRectF(3, 3, 18, 18))
-        p.drawLine(QPointF(12, 7), QPointF(12, 12.5))
-        p.drawLine(QPointF(12, 12.5), QPointF(15.5, 14.5))
+        # Clean vertical commit rail with 3 nodes
+        p.drawLine(QPointF(8, 5), QPointF(8, 19))
+        p.setBrush(color)
+        p.drawEllipse(QPointF(8, 6), 2.1, 2.1)
+        p.drawEllipse(QPointF(8, 12), 2.1, 2.1)
+        p.drawEllipse(QPointF(8, 18), 2.1, 2.1)
+        p.setBrush(Qt.NoBrush)
+        p.drawLine(QPointF(13, 6), QPointF(19, 6))
+        p.drawLine(QPointF(13, 12), QPointF(17.5, 12))
+        p.drawLine(QPointF(13, 18), QPointF(19, 18))
     elif kind == "compare":
-        p.drawRoundedRect(QRectF(2.5, 4.5, 8, 15), 1.5, 1.5)
-        p.drawRoundedRect(QRectF(13.5, 4.5, 8, 15), 1.5, 1.5)
+        # Split frame with center wipe divider
+        p.drawRoundedRect(QRectF(3.5, 4.5, 17, 15), 2.0, 2.0)
+        p.drawLine(QPointF(12, 3), QPointF(12, 21))
     elif kind == "search":
-        p.drawEllipse(QRectF(3.5, 3.5, 13, 13))
-        p.drawLine(QPointF(14.8, 14.8), QPointF(20.5, 20.5))
+        p.drawEllipse(QRectF(4, 4, 12, 12))
+        p.drawLine(QPointF(14.5, 14.5), QPointF(19.5, 19.5))
     elif kind == "branch":
-        p.drawEllipse(QRectF(4, 3, 4.5, 4.5))
-        p.drawEllipse(QRectF(4, 16.5, 4.5, 4.5))
-        p.drawEllipse(QRectF(15.5, 7, 4.5, 4.5))
-        p.drawLine(QPointF(6.25, 7.5), QPointF(6.25, 16.5))
-        p.drawLine(QPointF(6.25, 14.5), QPointF(17.75, 11.5))
+        # Classic VCS branch with smooth cubic Bezier fork
+        p.drawEllipse(QPointF(7, 6), 2.2, 2.2)
+        p.drawEllipse(QPointF(7, 18), 2.2, 2.2)
+        p.drawEllipse(QPointF(17, 8), 2.2, 2.2)
+        p.drawLine(QPointF(7, 8.2), QPointF(7, 15.8))
+        path = QPainterPath()
+        path.moveTo(7, 15.5)
+        path.cubicTo(7, 11.5, 17, 13.5, 17, 10.2)
+        p.drawPath(path)
     elif kind == "restore":
-        p.drawArc(QRectF(4, 4, 16, 16), 35 * 16, 285 * 16)
-        p.drawLine(QPointF(4, 4.5), QPointF(4, 9.5))
-        p.drawLine(QPointF(4, 9.5), QPointF(9, 9.5))
+        # Smooth counter-clockwise history arrow
+        p.drawArc(QRectF(4.5, 4.5, 15, 15), 40 * 16, 275 * 16)
+        p.drawLine(QPointF(4.5, 5.0), QPointF(4.5, 9.5))
+        p.drawLine(QPointF(4.5, 9.5), QPointF(9.0, 9.5))
 
     p.end()
     return QIcon(pix)
@@ -206,8 +221,13 @@ class BacktrackMainWindow(QMainWindow):
         self.setMinimumSize(500, 480)
         self.resize(1120, 720)
 
-        # Generate placeholder PNGs in assets/placeholders/
-        ensure_placeholder_assets(self.backend.commits, Path(__file__).parent / "resources" / "placeholders")
+        # Generate placeholder PNGs in a writable directory (bundled when frozen)
+        import sys as _sys
+        if getattr(_sys, "frozen", False):
+            _ph_dir = Path.home() / ".backtrack_sim" / "placeholders"
+        else:
+            _ph_dir = Path(__file__).parent / "resources" / "placeholders"
+        ensure_placeholder_assets(self.backend.commits, _ph_dir)
 
         central = QWidget()
         self.setCentralWidget(central)
