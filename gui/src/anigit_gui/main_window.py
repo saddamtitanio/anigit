@@ -461,7 +461,7 @@ class BacktrackMainWindow(QMainWindow):
     # ------------------------------------------------------------------
     # Navigation & Responsive Layout
     # ------------------------------------------------------------------
-    def _navigate(self, index: int) -> None:
+    def _navigate(self, index: int, *, refresh: bool = True) -> None:
         self.stack.setCurrentIndex(index)
         icon_px = int(round(28 * (0.7 + 0.3 * (self.backend.text_scale / 100.0))))
         for i, btn in enumerate(self.nav_buttons):
@@ -472,6 +472,8 @@ class BacktrackMainWindow(QMainWindow):
             btn.style().unpolish(btn)
             btn.style().polish(btn)
 
+        if not refresh:
+            return
         if index == 0:
             self.timeline_screen.refresh_filters()
         elif index == 1:
@@ -529,7 +531,7 @@ class BacktrackMainWindow(QMainWindow):
     # Cross-Screen Handlers
     # ------------------------------------------------------------------
     def _go_compare_commit(self, commit_id: str) -> None:
-        self._navigate(1)
+        self._navigate(1, refresh=False)
         self.compare_screen.compare_with_latest(commit_id)
 
     def _go_restore_commit(self, commit_id: str) -> None:

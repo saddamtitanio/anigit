@@ -312,12 +312,20 @@ class CompareScreen(QWidget):
         id_b = self.combo_b.currentData()
         if not id_a or not id_b:
             return
+        req_id = getattr(self, "_compare_req_id", 0) + 1
+        self._compare_req_id = req_id
+
+        def _on_done(data: dict) -> None:
+            if req_id != getattr(self, "_compare_req_id", 0):
+                return
+            self._apply_compare(data)
+
         self.runner.run(
             self.backend.compare_commits,
             id_a,
             id_b,
             label="Comparing versions...",
-            on_success=self._apply_compare,
+            on_success=_on_done,
             on_error=lambda exc: show_error_dialog(self, exc, on_retry=self.run_compare),
         )
 
