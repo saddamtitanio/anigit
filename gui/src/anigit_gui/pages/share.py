@@ -204,7 +204,7 @@ class SharingDialog(QDialog):
 
         lay.addStretch(1)
         scroll.setWidget(page)
-        self.tabs.addTab(scroll, "Sync & Sign-in")
+        self.tabs.addTab(scroll, "Sync && Sign-in")
 
     # ------------------------------------------------------------------
     # Tab 1: I8 Team Members

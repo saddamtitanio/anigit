@@ -90,7 +90,7 @@ class FacilitatorDialog(QDialog):
             self.combo_woz.setCurrentIndex(idx)
         root.addWidget(self.combo_woz)
 
-        self.chk_offline = QCheckBox("Offline mode (F10) — show offline banner & block server calls")
+        self.chk_offline = QCheckBox("Offline mode (F10) — show offline banner && block server calls")
         self.chk_offline.setChecked(backend.offline)
         root.addWidget(self.chk_offline)
 
@@ -119,7 +119,7 @@ class FacilitatorDialog(QDialog):
 
         btns = QHBoxLayout()
         btns.addStretch(1)
-        btn_apply = QPushButton("Apply & Close")
+        btn_apply = QPushButton("Apply && Close")
         btn_apply.setObjectName("PrimaryButton")
         btn_apply.clicked.connect(self._apply)
         btns.addWidget(btn_apply)
@@ -274,14 +274,17 @@ class BacktrackMainWindow(QMainWindow):
         main_v.addWidget(status_bar)
 
         # Cross-screen signals
-        self.timeline_screen.compare_requested.connect(self._go_compare_commit)
+        self._compare_return_idx: Optional[int] = None
+        self.timeline_screen.compare_requested.connect(lambda cid: self._go_compare_commit(cid, return_idx=0))
         self.timeline_screen.restore_requested.connect(self._go_restore_commit)
         self.timeline_screen.branch_from_requested.connect(self._go_new_branch_from)
         self.timeline_screen.data_changed.connect(self._refresh_all)
 
-        self.search_screen.compare_requested.connect(self._go_compare_commit)
+        self.search_screen.compare_requested.connect(lambda cid: self._go_compare_commit(cid, return_idx=2))
         self.search_screen.restore_requested.connect(self._go_restore_commit)
         self.search_screen.open_timeline_requested.connect(lambda: self._navigate(0))
+
+        self.compare_screen.back_requested.connect(self._return_from_compare)
 
         self.branches_screen.branches_changed.connect(self._refresh_all)
         self.branches_screen.open_merge_requested.connect(self._open_merge_dialog)
@@ -390,6 +393,12 @@ class BacktrackMainWindow(QMainWindow):
         btn_share.clicked.connect(lambda: self._open_sharing(0))
         hl.addWidget(btn_share)
 
+        btn_guide = QPushButton("? Guide")
+        btn_guide.setAccessibleName("Open quick user guide")
+        btn_guide.setToolTip("Open Quick User Guide (F1)")
+        btn_guide.clicked.connect(self._open_user_guide)
+        hl.addWidget(btn_guide)
+
         parent_layout.addWidget(bar)
 
     def _build_nav_rail(self, parent_layout: QHBoxLayout) -> None:
@@ -451,6 +460,8 @@ class BacktrackMainWindow(QMainWindow):
         QShortcut(QKeySequence("Ctrl+="), self).activated.connect(lambda: self._step_scale(25))
         QShortcut(QKeySequence("Ctrl+-"), self).activated.connect(lambda: self._step_scale(-25))
         QShortcut(QKeySequence("Ctrl+0"), self).activated.connect(lambda: self._apply_text_scale(100))
+
+        QShortcut(QKeySequence("F1"), self).activated.connect(self._open_user_guide)
 
         # Hidden Facilitator / WoZ hotkeys
         QShortcut(QKeySequence("F9"), self).activated.connect(self._hotkey_inject_failure)
@@ -530,9 +541,67 @@ class BacktrackMainWindow(QMainWindow):
     # ------------------------------------------------------------------
     # Cross-Screen Handlers
     # ------------------------------------------------------------------
-    def _go_compare_commit(self, commit_id: str) -> None:
+    def _go_compare_commit(self, commit_id: str, return_idx: Optional[int] = None) -> None:
+        self._compare_return_idx = return_idx
+        label = "Search" if return_idx == 2 else ("Timeline" if return_idx == 0 else None)
+        self.compare_screen.set_return_target(label)
         self._navigate(1, refresh=False)
         self.compare_screen.compare_with_latest(commit_id)
+
+    def _return_from_compare(self) -> None:
+        target = self._compare_return_idx if self._compare_return_idx is not None else 2
+        self._compare_return_idx = None
+        self.compare_screen.set_return_target(None)
+        self._navigate(target, refresh=False)
+
+    def _open_user_guide(self) -> None:
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Quick User Guide — Backtrack")
+        dlg.setMinimumWidth(520)
+        lay = QVBoxLayout(dlg)
+        lay.setContentsMargins(18, 18, 18, 18)
+        lay.setSpacing(10)
+
+        hdr = QLabel("Welcome to Backtrack")
+        hdr.setObjectName("PageTitle")
+        lay.addWidget(hdr)
+
+        intro = QLabel(
+            "Backtrack keeps track of your Krita (.kra) animation versions safely without overwriting your current work."
+        )
+        intro.setObjectName("MutedText")
+        intro.setWordWrap(True)
+        lay.addWidget(intro)
+
+        steps = [
+            ("1. Timeline & Save (Ctrl+1)", "See all saved versions newest-first. After saving in Krita, add a short note in the Changes panel and click Commit version (or press Ctrl+Enter)."),
+            ("2. Search by Description (Ctrl+3)", "Type what you remember in English or Indonesian. Search reads commit notes and layer names (not pixels). Use the Date filter for time ranges, click any ranked thumbnail directly to inspect it, and always check the preview before clicking Yes."),
+            ("3. Compare Versions (Ctrl+2)", "Inspect subtle visual edits side by side or with the keyboard-operable Overlay slider (←/→ arrows). Use the Back button to jump straight back to Search."),
+            ("4. Safe Restore (Ctrl+5)", "Restoring always writes a new .kra copy beside your active file—your current work and full history stay untouched."),
+            ("5. Accessibility", "Use the Text dropdown (100%–200%) or Ctrl++ / Ctrl+- to scale text, and navigate every screen with the keyboard."),
+        ]
+        for heading, body in steps:
+            card = QFrame()
+            card.setObjectName("Card")
+            cl = QVBoxLayout(card)
+            cl.setContentsMargins(12, 8, 12, 8)
+            cl.setSpacing(3)
+            h_lbl = QLabel(heading)
+            h_lbl.setObjectName("SubTitle")
+            b_lbl = QLabel(body)
+            b_lbl.setWordWrap(True)
+            cl.addWidget(h_lbl)
+            cl.addWidget(b_lbl)
+            lay.addWidget(card)
+
+        btn_row = QHBoxLayout()
+        btn_row.addStretch(1)
+        btn_ok = QPushButton("Got it")
+        btn_ok.setObjectName("PrimaryButton")
+        btn_ok.clicked.connect(dlg.accept)
+        btn_row.addWidget(btn_ok)
+        lay.addLayout(btn_row)
+        dlg.exec()
 
     def _go_restore_commit(self, commit_id: str) -> None:
         self._navigate(4)

@@ -248,11 +248,19 @@ class SearchScreen(QWidget):
             rank_lbl.setFixedWidth(26)
             row.addWidget(rank_lbl)
 
+            # Make entire row & thumbnail directly clickable (P2 user-testing fix)
+            if not is_active:
+                row_frame.setCursor(Qt.PointingHandCursor)
+                row_frame.setToolTip("Click to inspect this suggestion")
+                row_frame.mousePressEvent = lambda ev, i=idx: self._jump_to_result(i)
+
             # Compact thumbnail
             thumb = QLabel()
             thumb.setPixmap(render_commit_pixmap(c, 68, 44, badge_text=c["id"]))
             thumb.setFixedSize(68, 44)
             thumb.setToolTip(c.get("alt_text", ""))
+            if not is_active:
+                thumb.setCursor(Qt.PointingHandCursor)
             row.addWidget(thumb)
 
             # Title + compact meta

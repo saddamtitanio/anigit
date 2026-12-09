@@ -127,7 +127,7 @@ class MergeDialog(QDialog):
         btn_cancel.clicked.connect(self.reject)
         btns.addWidget(btn_cancel)
 
-        self.btn_check = QPushButton("Check layers & Next")
+        self.btn_check = QPushButton("Check layers && Next")
         self.btn_check.setObjectName("PrimaryButton")
         self.btn_check.clicked.connect(self._analyze)
         btns.addWidget(self.btn_check)
@@ -213,7 +213,7 @@ class MergeDialog(QDialog):
         btn_cancel.clicked.connect(self.reject)
         btns.addWidget(btn_cancel)
 
-        btn_apply = QPushButton("Apply choice & Preview merge")
+        btn_apply = QPushButton("Apply choice && Preview merge")
         btn_apply.setObjectName("PrimaryButton")
         btn_apply.clicked.connect(self._apply_conflict_choice)
         btns.addWidget(btn_apply)

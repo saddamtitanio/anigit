@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -31,6 +31,8 @@ from anigit_gui.core.workers import TaskRunner
 class CompareScreen(QWidget):
     """Compare any two versions side-by-side (synced zoom/pan) or via keyboard-operable overlay slider."""
 
+    back_requested = Signal()
+
     def __init__(
         self,
         backend: FakeBackend,
@@ -51,6 +53,12 @@ class CompareScreen(QWidget):
 
         # Header + mode toggle
         hdr = QHBoxLayout()
+        self.btn_back = QPushButton("← Back to Search")
+        self.btn_back.setAccessibleName("Return to the previous screen")
+        self.btn_back.clicked.connect(self.back_requested.emit)
+        self.btn_back.setVisible(False)
+        hdr.addWidget(self.btn_back)
+
         title = QLabel("Compare versions")
         title.setObjectName("PageTitle")
         hdr.addWidget(title)
@@ -387,3 +395,11 @@ class CompareScreen(QWidget):
         self.lbl_b_alt.setText(f"Alt: {self._commit_b.get('alt_text', '')}")
 
         self.overlay_slider.set_commits(self._commit_a, self._commit_b, highlight_diffs=hl)
+
+    def set_return_target(self, label: Optional[str]) -> None:
+        """Show a clear Back button when opened from Search or Timeline (P1 user-testing fix)."""
+        if label:
+            self.btn_back.setText(f"← Back to {label}")
+            self.btn_back.setVisible(True)
+        else:
+            self.btn_back.setVisible(False)
